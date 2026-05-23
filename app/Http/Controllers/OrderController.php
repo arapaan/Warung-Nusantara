@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\OrderingProcess;
+use App\Mail\OrderConfirmationEmail;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class OrderController extends Controller
 {
@@ -19,7 +23,8 @@ class OrderController extends Controller
      */
     public function create()
     {
-        //
+        // $user = User::find($request->user_id);
+        // Mail::to('user@gmail.com')->send(new OrderConfirmationEmail())
     }
 
     /**
@@ -27,7 +32,7 @@ class OrderController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // OrderingProcess::dispatch($request);
     }
 
     /**
